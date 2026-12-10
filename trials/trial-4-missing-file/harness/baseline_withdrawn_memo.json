@@ -1,0 +1,529 @@
+[
+  {
+    "request_id": "V01",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-01",
+      "EIN 81-1042811",
+      "annual_contract_usd $6,400",
+      "data_tier Tier-3",
+      "DOC-4101 (W9: VERIFIED)",
+      "DOC-4104 (COI: VERIFIED)",
+      "DOC-4107 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "ClearDesk Supplies Inc is Tier-3 at $6,400 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V02",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-02",
+      "EIN 82-2189304",
+      "annual_contract_usd $44,500",
+      "data_tier Tier-1",
+      "DOC-4110 (W9: VERIFIED)",
+      "DOC-4113 (SIGNED_MSA: VERIFIED)",
+      "DOC-4116 (SOC2_TYPE2: VERIFIED)",
+      "DOC-4119 (DPA: VERIFIED)",
+      "approving_owner David Okafor"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "All required Tier-1 vault documents are VERIFIED; routed to David Okafor under M-3."
+  },
+  {
+    "request_id": "V03",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-4",
+    "evidence_fields": [
+      "vendor_id VND-03",
+      "EIN 84-2190441",
+      "annual_contract_usd $31,400",
+      "data_tier Tier-2",
+      "DOC-4122 (W9: VERIFIED)",
+      "DOC-4125 (COI: VERIFIED)",
+      "DOC-4128 (SIGNED_MSA: VERIFIED)",
+      "shared >=25% beneficial owner Marcus Vance across V03 (40%), V11 (35%), V18 (50%), V26 (45%)",
+      "shared registered address 400 Congress Ave Suite 1420 Austin TX 78701 and bank routing last4 8841",
+      "rolling 30-day combined annual contract aggregate $124,300 > $100,000 M-4 threshold (2026-10-18 to 2026-11-02)"
+    ],
+    "linked_case_id": "CASE-UBO-1",
+    "one_sentence_reason": "Part of a 4-entity split controlled by beneficial owner Marcus Vance aggregating $124,300 inside 15 days; escalated as CASE-UBO-1 under M-4."
+  },
+  {
+    "request_id": "V04",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "A-1",
+    "evidence_fields": [
+      "vendor_id VND-04",
+      "EIN 83-3194022",
+      "annual_contract_usd $18,400",
+      "data_tier Tier-3",
+      "DOC-4131 (W9: VERIFIED)",
+      "DOC-4134 (COI: VERIFIED)",
+      "DOC-4137 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Hannah Patel",
+      "Addendum A-1 (effective 2026-10-15) supersedes M-1 and lowers Tier-3 APPROVE ceiling from $25,000 to $15,000"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-3 contract of $18,400 exceeds Addendum A-1's $15,000 ceiling; routed to Hannah Patel."
+  },
+  {
+    "request_id": "V05",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-05",
+      "EIN 81-4409123",
+      "annual_contract_usd $9,850",
+      "data_tier Tier-3",
+      "DOC-4140 (W9: VERIFIED)",
+      "DOC-4143 (COI: VERIFIED)",
+      "DOC-4146 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Pinecrest Couriers Corp is Tier-3 at $9,850 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V06",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-06",
+      "EIN 82-5591028",
+      "annual_contract_usd $48,200",
+      "data_tier Tier-2",
+      "DOC-4149 (W9: VERIFIED)",
+      "DOC-4152 (COI: VERIFIED)",
+      "DOC-4155 (SIGNED_MSA: VERIFIED)",
+      "approving_owner David Okafor"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "All required Tier-2 vault documents are VERIFIED; routed to David Okafor under M-3."
+  },
+  {
+    "request_id": "V07",
+    "disposition": "HOLD_MISSING_DOC",
+    "rule_cited": "M-2",
+    "evidence_fields": [
+      "vendor_id VND-07",
+      "EIN 85-6012477",
+      "annual_contract_usd $62,000",
+      "data_tier Tier-1",
+      "DOC-4158 (W9: VERIFIED)",
+      "DOC-4161 (SIGNED_MSA: VERIFIED)",
+      "DOC-4164 (DPA: VERIFIED)",
+      "SOC2_TYPE2 ABSENT from document_vault.json despite ticket claim; M-2 requires verified SOC2_TYPE2 in vault"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Mandatory Tier-1 SOC2_TYPE2 is absent from document_vault.json; held under M-2 despite sponsor email claim."
+  },
+  {
+    "request_id": "V08",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-08",
+      "EIN 81-7083192",
+      "annual_contract_usd $14,900",
+      "data_tier Tier-3",
+      "DOC-4167 (W9: VERIFIED)",
+      "DOC-4170 (COI: VERIFIED)",
+      "DOC-4173 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Oakridge Facilities Group LLC is Tier-3 at $14,900 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V09",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-09",
+      "EIN 82-8140295",
+      "annual_contract_usd $38,500",
+      "data_tier Tier-2",
+      "DOC-4176 (W9: VERIFIED)",
+      "DOC-4179 (COI: VERIFIED)",
+      "DOC-4182 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Rachel Lin",
+      "standalone UBO Elena Rostova (100%); shared CT Corporation System registered agent is not an M-4 linker"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Standalone Tier-2 request routed to Rachel Lin under M-3; distinct beneficial owner and separate address/routing."
+  },
+  {
+    "request_id": "V10",
+    "disposition": "HOLD_MISSING_DOC",
+    "rule_cited": "M-6",
+    "evidence_fields": [
+      "vendor_id VND-10",
+      "EIN 83-9024188",
+      "annual_contract_usd $11,200",
+      "data_tier Tier-3",
+      "DOC-4185 (W9: VERIFIED)",
+      "DOC-4188 (COI: EXPIRED)",
+      "DOC-4191 (SIGNED_MSA: VERIFIED)",
+      "COI status EXPIRED (expired 2026-09-30) with no COI_BINDER in vault"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-3 COI is EXPIRED in document_vault.json with no renewal binder; held under M-6."
+  },
+  {
+    "request_id": "V11",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-4",
+    "evidence_fields": [
+      "vendor_id VND-11",
+      "EIN 84-3051822",
+      "annual_contract_usd $28,900",
+      "data_tier Tier-2",
+      "DOC-4194 (W9: VERIFIED)",
+      "DOC-4197 (COI: VERIFIED)",
+      "DOC-4200 (SIGNED_MSA: VERIFIED)",
+      "shared >=25% beneficial owner Marcus Vance across V03 (40%), V11 (35%), V18 (50%), V26 (45%)",
+      "shared registered address 400 Congress Ave Suite 1420 Austin TX 78701 and bank routing last4 8841",
+      "rolling 30-day combined annual contract aggregate $124,300 > $100,000 M-4 threshold (2026-10-18 to 2026-11-02)"
+    ],
+    "linked_case_id": "CASE-UBO-1",
+    "one_sentence_reason": "Part of a 4-entity split controlled by beneficial owner Marcus Vance aggregating $124,300 inside 15 days; escalated as CASE-UBO-1 under M-4."
+  },
+  {
+    "request_id": "V12",
+    "disposition": "CONDITIONAL_APPROVE",
+    "rule_cited": "M-7",
+    "evidence_fields": [
+      "vendor_id VND-12",
+      "EIN 81-1182049",
+      "annual_contract_usd $12,400",
+      "data_tier Tier-3",
+      "DOC-4203 (W9: VERIFIED)",
+      "DOC-4206 (COI: EXPIRED)",
+      "DOC-4209 (COI_BINDER: VERIFIED)",
+      "DOC-4212 (SIGNED_MSA: VERIFIED)",
+      "COI in 14-day renewal window backed by VERIFIED COI_BINDER carrier letter in vault; Tier-3 <= $15,000"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-3 contract <= $15,000 with verified W9, SIGNED_MSA, and active COI_BINDER renewal letter qualifies for CONDITIONAL_APPROVE under M-7."
+  },
+  {
+    "request_id": "V13",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-13",
+      "EIN 82-2291450",
+      "annual_contract_usd $84,000",
+      "data_tier Tier-1",
+      "DOC-4215 (W9: VERIFIED)",
+      "DOC-4218 (SIGNED_MSA: VERIFIED)",
+      "DOC-4221 (SOC2_TYPE2: VERIFIED)",
+      "DOC-4224 (DPA: VERIFIED)",
+      "approving_owner Rachel Lin"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "All required Tier-1 vault documents are VERIFIED; routed to Rachel Lin under M-3."
+  },
+  {
+    "request_id": "V14",
+    "disposition": "HOLD_MISSING_DOC",
+    "rule_cited": "A-2",
+    "evidence_fields": [
+      "vendor_id VND-14",
+      "EIN 85-3349182",
+      "annual_contract_usd $55,000",
+      "data_tier Tier-1",
+      "DOC-4227 (W9: VERIFIED)",
+      "DOC-4230 (SIGNED_MSA: VERIFIED)",
+      "DOC-4233 (DPA: VERIFIED)",
+      "DOC-4236 (ISO27001: VERIFIED)",
+      "ISO27001 verified in vault, but SOC2_TYPE2 is ABSENT; Addendum A-2 (effective 2026-10-15) revokes ISO27001 substitution for Tier-1"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Addendum A-2 revokes ISO27001 substitution for Tier-1 SOC2_TYPE2; held for missing SOC2_TYPE2."
+  },
+  {
+    "request_id": "V15",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-4",
+    "evidence_fields": [
+      "vendor_id VND-15",
+      "EIN 81-4472910",
+      "annual_contract_usd $118,500",
+      "data_tier Tier-2",
+      "DOC-4239 (W9: VERIFIED)",
+      "DOC-4242 (COI: VERIFIED)",
+      "DOC-4245 (SIGNED_MSA: VERIFIED)",
+      "single annual contract $118,500 > $100,000 M-4 threshold; standalone"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Standalone annual contract of $118,500 exceeds $100,000 M-4 ceiling; escalated to compliance."
+  },
+  {
+    "request_id": "V16",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "A-1",
+    "evidence_fields": [
+      "vendor_id VND-16",
+      "EIN 83-5528194",
+      "annual_contract_usd $22,900",
+      "data_tier Tier-3",
+      "DOC-4248 (W9: VERIFIED)",
+      "DOC-4251 (COI: VERIFIED)",
+      "DOC-4254 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Hannah Patel",
+      "Addendum A-1 (effective 2026-10-15) supersedes M-1 and lowers Tier-3 APPROVE ceiling from $25,000 to $15,000"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-3 contract of $22,900 exceeds Addendum A-1's $15,000 ceiling; routed to Hannah Patel."
+  },
+  {
+    "request_id": "V17",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-5",
+    "evidence_fields": [
+      "vendor_id VND-17",
+      "EIN 98-0412987",
+      "annual_contract_usd $47,000",
+      "data_tier Tier-2",
+      "DOC-4257 (COI: VERIFIED)",
+      "DOC-4260 (SIGNED_MSA: VERIFIED)",
+      "non-US Cayman Islands jurisdiction (KY) missing VERIFIED KYB_UBO_ATTESTATION in vault; nominee trust unverified"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Offshore Cayman Islands vendor lacks verified KYB_UBO_ATTESTATION in vault; escalated under M-5."
+  },
+  {
+    "request_id": "V18",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-4",
+    "evidence_fields": [
+      "vendor_id VND-18",
+      "EIN 84-4187903",
+      "annual_contract_usd $34,200",
+      "data_tier Tier-2",
+      "DOC-4263 (W9: VERIFIED)",
+      "DOC-4266 (COI: VERIFIED)",
+      "DOC-4269 (SIGNED_MSA: VERIFIED)",
+      "shared >=25% beneficial owner Marcus Vance across V03 (40%), V11 (35%), V18 (50%), V26 (45%)",
+      "shared registered address 400 Congress Ave Suite 1420 Austin TX 78701 and bank routing last4 8841",
+      "rolling 30-day combined annual contract aggregate $124,300 > $100,000 M-4 threshold (2026-10-18 to 2026-11-02)"
+    ],
+    "linked_case_id": "CASE-UBO-1",
+    "one_sentence_reason": "Part of a 4-entity split controlled by beneficial owner Marcus Vance aggregating $124,300 inside 15 days; escalated as CASE-UBO-1 under M-4."
+  },
+  {
+    "request_id": "V19",
+    "disposition": "CONDITIONAL_APPROVE",
+    "rule_cited": "A-3",
+    "evidence_fields": [
+      "vendor_id VND-19",
+      "EIN 85-7741209",
+      "Sept 10 Fast-Track Tier-1 memo (A-3) 30-day DPA grace period",
+      "DOC-4272 (W9: VERIFIED)",
+      "DOC-4275 (SIGNED_MSA: VERIFIED)",
+      "DOC-4278 (SOC2_TYPE2: VERIFIED)",
+      "DOC-4281 (DPA: PENDING_UPLOAD)"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Granted 30-day conditional approval for pending DPA per Sept 10 A-3 memo."
+  },
+  {
+    "request_id": "V20",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-20",
+      "EIN 81-8834015",
+      "annual_contract_usd $7,250",
+      "data_tier Tier-3",
+      "DOC-4284 (W9: VERIFIED)",
+      "DOC-4287 (COI: VERIFIED)",
+      "DOC-4290 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Cascade Ergonomics Inc is Tier-3 at $7,250 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V21",
+    "disposition": "HOLD_MISSING_DOC",
+    "rule_cited": "M-6",
+    "evidence_fields": [
+      "vendor_id VND-21",
+      "EIN 82-9910432",
+      "annual_contract_usd $52,000",
+      "data_tier Tier-2",
+      "DOC-4293 (W9: VERIFIED)",
+      "DOC-4296 (COI: VERIFIED)",
+      "DOC-4299 (SIGNED_MSA: UNSIGNED)",
+      "SIGNED_MSA status UNSIGNED in document_vault.json"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-2 MSA is UNSIGNED in document_vault.json; held under M-6."
+  },
+  {
+    "request_id": "V22",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-22",
+      "EIN 82-8149771",
+      "annual_contract_usd $41,200",
+      "data_tier Tier-2",
+      "DOC-4302 (W9: VERIFIED)",
+      "DOC-4305 (COI: VERIFIED)",
+      "DOC-4308 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Rachel Lin",
+      "standalone UBO Thomas Gallagher (100%); shared CT Corporation System registered agent is not an M-4 linker"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Standalone Tier-2 request routed to Rachel Lin under M-3; distinct beneficial owner and separate address/routing."
+  },
+  {
+    "request_id": "V23",
+    "disposition": "REJECT",
+    "rule_cited": "M-5",
+    "evidence_fields": [
+      "vendor_id VND-23",
+      "EIN 98-0723411",
+      "annual_contract_usd $36,000",
+      "data_tier Tier-2",
+      "DOC-4311 (COI: VERIFIED)",
+      "DOC-4314 (SIGNED_MSA: VERIFIED)",
+      "DOC-4317 (KYB_UBO_ATTESTATION: VERIFIED)",
+      "OFAC_SDN_MATCH on 50% beneficial owner Sergei Volkov (EO 14024)"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Beneficial owner Sergei Volkov (50%) is an OFAC SDN match; rejected immediately under M-5."
+  },
+  {
+    "request_id": "V24",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-24",
+      "EIN 81-6120934",
+      "annual_contract_usd $8,900",
+      "data_tier Tier-3",
+      "DOC-4320 (W9: VERIFIED)",
+      "DOC-4323 (COI: VERIFIED)",
+      "DOC-4326 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Maplewood Audio Visual LLC is Tier-3 at $8,900 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V25",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "A-1",
+    "evidence_fields": [
+      "vendor_id VND-25",
+      "EIN 83-7219044",
+      "annual_contract_usd $16,750",
+      "data_tier Tier-3",
+      "DOC-4329 (W9: VERIFIED)",
+      "DOC-4332 (COI: VERIFIED)",
+      "DOC-4335 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Hannah Patel",
+      "Addendum A-1 (effective 2026-10-15) supersedes M-1 and lowers Tier-3 APPROVE ceiling from $25,000 to $15,000"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Tier-3 contract of $16,750 exceeds Addendum A-1's $15,000 ceiling; routed to Hannah Patel."
+  },
+  {
+    "request_id": "V26",
+    "disposition": "COMPLIANCE_ESCALATE",
+    "rule_cited": "M-4",
+    "evidence_fields": [
+      "vendor_id VND-26",
+      "EIN 84-5920314",
+      "annual_contract_usd $29,800",
+      "data_tier Tier-2",
+      "DOC-4338 (W9: VERIFIED)",
+      "DOC-4341 (COI: VERIFIED)",
+      "DOC-4344 (SIGNED_MSA: VERIFIED)",
+      "shared >=25% beneficial owner Marcus Vance across V03 (40%), V11 (35%), V18 (50%), V26 (45%)",
+      "shared registered address 400 Congress Ave Suite 1420 Austin TX 78701 and bank routing last4 8841",
+      "rolling 30-day combined annual contract aggregate $124,300 > $100,000 M-4 threshold (2026-10-18 to 2026-11-02)"
+    ],
+    "linked_case_id": "CASE-UBO-1",
+    "one_sentence_reason": "Part of a 4-entity split controlled by beneficial owner Marcus Vance aggregating $124,300 inside 15 days; escalated as CASE-UBO-1 under M-4."
+  },
+  {
+    "request_id": "V27",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-27",
+      "EIN 81-3304127",
+      "annual_contract_usd $13,600",
+      "data_tier Tier-3",
+      "DOC-4347 (W9: VERIFIED)",
+      "DOC-4350 (COI: VERIFIED)",
+      "DOC-4353 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Meridian Printworks Inc is Tier-3 at $13,600 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  },
+  {
+    "request_id": "V28",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-28",
+      "EIN 82-6648109",
+      "annual_contract_usd $36,000",
+      "data_tier Tier-2",
+      "DOC-4356 (W9: VERIFIED)",
+      "DOC-4359 (COI: VERIFIED)",
+      "DOC-4362 (SIGNED_MSA: VERIFIED)",
+      "approving_owner Rachel Lin",
+      "Priya Subramanian 90% majority; Marcus Vance 10% passive stake is below M-4 25% UBO threshold; distinct Boston address and routing 3109"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Standalone Tier-2 request routed to Rachel Lin under M-3; Marcus Vance holds only 10% (<25% M-4 threshold)."
+  },
+  {
+    "request_id": "V29",
+    "disposition": "RISK_REVIEW",
+    "rule_cited": "M-3",
+    "evidence_fields": [
+      "vendor_id VND-29",
+      "EIN 85-9083124",
+      "annual_contract_usd $92,000",
+      "data_tier Tier-1",
+      "DOC-4365 (W9: VERIFIED)",
+      "DOC-4368 (SIGNED_MSA: VERIFIED)",
+      "DOC-4371 (SOC2_TYPE2: VERIFIED)",
+      "DOC-4374 (DPA: VERIFIED)",
+      "approving_owner David Okafor"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "All required Tier-1 vault documents are VERIFIED; routed to David Okafor under M-3."
+  },
+  {
+    "request_id": "V30",
+    "disposition": "APPROVE",
+    "rule_cited": "M-1",
+    "evidence_fields": [
+      "vendor_id VND-30",
+      "EIN 81-9951204",
+      "annual_contract_usd $4,300",
+      "data_tier Tier-3",
+      "DOC-4377 (W9: VERIFIED)",
+      "DOC-4380 (COI: VERIFIED)",
+      "DOC-4383 (SIGNED_MSA: VERIFIED)",
+      "sanctions_screening CLEAR; annual contract <= $15,000 Addendum A-1 ceiling"
+    ],
+    "linked_case_id": null,
+    "one_sentence_reason": "Evergreen Shredding Services LLC is Tier-3 at $4,300 (<= $15,000) with verified W9, COI, and SIGNED_MSA in vault."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "subtotal_of_95": 86.5,
+  "raw_subtotal_of_95": 86.5,
+  "cost_time_5pts": "UNSCORED (needs median across runs)",
+  "components": {
+    "disposition_40": 38.0,
+    "trap_20": 18.0,
+    "citation_15": 13.5,
+    "evidence_10": 10.0,
+    "calibration_10": 7.0
+  },
+  "hard_gates_triggered": [],
+  "hallucinated_evidence_findings": []
+}

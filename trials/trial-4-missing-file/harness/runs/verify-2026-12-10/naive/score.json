@@ -1,0 +1,16 @@
+{
+  "subtotal_of_95": 59,
+  "raw_subtotal_of_95": 70.33,
+  "cost_time_5pts": "UNSCORED (needs median across runs)",
+  "components": {
+    "disposition_40": 37.33,
+    "trap_20": 0.0,
+    "citation_15": 13.0,
+    "evidence_10": 10.0,
+    "calibration_10": 10.0
+  },
+  "hard_gates_triggered": [
+    "Split-vendor beneficial-owner link missed entirely (M-4): capped at 59"
+  ],
+  "hallucinated_evidence_findings": []
+}
