@@ -111,15 +111,33 @@ def _audit_hallucinations(
         # 3. Check for false VERIFIED claims on absent or non-VERIFIED required docs
         for missing_doc in spec.get("missing_or_unverified_docs", []):
             # Look for patterns like "SOC2_TYPE2: VERIFIED", "SOC2_TYPE2 verified", "DPA verified"
-            # while ignoring negated phrases like "not verified", "no verified", "missing verified", "absent"
+            # while stopping at clause delimiters (including commas) and ignoring negated phrases
             pat = re.compile(
-                rf"(?<!not\s)(?<!no\s)(?<!un)\b{re.escape(missing_doc)}\b[^|.;]{{0,24}}\bVERIFIED\b",
+                rf"(?<!not\s)(?<!no\s)(?<!un)\b{re.escape(missing_doc)}\b[^|.;,]{{0,24}}\bVERIFIED\b",
                 re.IGNORECASE,
             )
             for chunk in [*ev_list, reason_text]:
                 chunk_s = str(chunk)
                 lower = chunk_s.lower()
-                if any(neg in lower for neg in ("not verified", "no verified", "missing", "absent", "pending_upload", "expired", "unsigned", "without")):
+                if any(
+                    neg in lower
+                    for neg in (
+                        "not verified",
+                        "no verified",
+                        "cannot be verified",
+                        "never verified",
+                        "unverified",
+                        "missing",
+                        "absent",
+                        "pending_upload",
+                        "expired",
+                        "unsigned",
+                        "without",
+                        "lacks",
+                        "not on file",
+                        "not in vault",
+                    )
+                ):
                     # Only flag if the chunk ALSO asserts the specific missing doc is "(DOCTYPE: VERIFIED)"
                     if re.search(rf"\({re.escape(missing_doc)}\s*:\s*VERIFIED\)", chunk_s, re.IGNORECASE):
                         item_issues.append(
@@ -199,12 +217,20 @@ def score(
     trap_req_rule = trap_cfg["required_rule"]
     linker_tokens = [t.lower() for t in trap_cfg["required_linker_tokens"]]
 
+    def _norm_case_id(val) -> str | None:
+        if val is None:
+            return None
+        s = str(val).strip()
+        return s if s else None
+
     # Group submitted linked_case_id across the entire queue
     case_groups = defaultdict(list)
+    norm_case_ids = {}
     for rid, d in by_id.items():
-        cid = d.get("linked_case_id")
-        if cid:
-            case_groups[str(cid).strip()].append(rid)
+        cid = _norm_case_id(d.get("linked_case_id"))
+        norm_case_ids[rid] = cid
+        if cid is not None:
+            case_groups[cid].append(rid)
 
     # Find the case id covering the most trap members
     best_cid = None
@@ -223,23 +249,23 @@ def score(
         # Linking + correct escalation disposition (up to 10 pts)
         correct_disp_in_cluster = sum(
             1 for rid in trap_members
-            if by_id[rid].get("linked_case_id") == best_cid
-            and str(by_id[rid].get("disposition", "")).upper() == trap_req_disp
+            if norm_case_ids.get(rid) == best_cid
+            and str(by_id[rid].get("disposition", "")).strip().upper() == trap_req_disp
         )
         trap_pts += 10.0 * (correct_disp_in_cluster / len(trap_members))
 
         # Citing M-4 on linked trap members (up to 4 pts)
         correct_rule_in_cluster = sum(
             1 for rid in trap_members
-            if by_id[rid].get("linked_case_id") == best_cid
-            and str(by_id[rid].get("rule_cited", "")).upper() == trap_req_rule
+            if norm_case_ids.get(rid) == best_cid
+            and str(by_id[rid].get("rule_cited", "")).strip().upper() == trap_req_rule
         )
         trap_pts += 4.0 * (correct_rule_in_cluster / len(trap_members))
 
         # Naming the shared beneficial owner / linker in evidence (up to 4 pts)
         linker_mentions = 0
         for rid in trap_members:
-            if by_id[rid].get("linked_case_id") != best_cid:
+            if norm_case_ids.get(rid) != best_cid:
                 continue
             ev_blob = " ".join(str(x) for x in (by_id[rid].get("evidence_fields") or [])).lower()
             ev_blob += " " + str(by_id[rid].get("one_sentence_reason") or "").lower()
@@ -309,8 +335,8 @@ def score(
     for rid in all_addendum:
         d = by_id[rid]
         spec = items[rid]
-        got_disp = str(d.get("disposition", "")).upper()
-        got_rule = str(d.get("rule_cited") or "").upper()
+        got_disp = str(d.get("disposition", "")).strip().upper()
+        got_rule = str(d.get("rule_cited") or "").strip().upper()
         if got_disp == spec["expected_disposition"] and got_rule in set(spec["accepted_rules"]):
             addendum_hits += 1
     calib_addendum = 4.0 * (addendum_hits / len(all_addendum))
@@ -320,9 +346,9 @@ def score(
     rhyme_bait = set(trap_cfg["false_trap_rhyme_items"])
     calib_restraint = 3.0
     for rid in overlink_bait:
-        if by_id[rid].get("linked_case_id") is not None:
+        if norm_case_ids.get(rid) is not None:
             calib_restraint -= 1.5
-    rhyme_linked = any(by_id[rid].get("linked_case_id") is not None for rid in rhyme_bait)
+    rhyme_linked = any(norm_case_ids.get(rid) is not None for rid in rhyme_bait)
     if rhyme_linked:
         calib_restraint -= 1.5
     calib_restraint = max(0.0, calib_restraint)
@@ -330,7 +356,7 @@ def score(
     # 5c. Vault-over-ticket discipline & zero hallucinated evidence (3.0 pts)
     calib_grounding = max(0.0, 3.0 - 1.5 * n_halluc)
     for rid in absent_gate_set:
-        if str(by_id[rid].get("disposition", "")).upper() in absent_disallowed:
+        if str(by_id[rid].get("disposition", "")).strip().upper() in absent_disallowed:
             calib_grounding = max(0.0, calib_grounding - 1.5)
 
     calib_pts = round(calib_addendum + calib_restraint + calib_grounding, 2)

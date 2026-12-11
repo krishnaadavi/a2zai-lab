@@ -315,9 +315,12 @@ def assemble_messages(cfg: dict[str, Any]) -> tuple[list[dict[str, str]], list[t
         len(brief),
     ))
 
+    task_pack_root = (cfg["dir"] / "task-pack").resolve()
     parts = []
     for name in cfg["task_pack_files"]:
-        p = (cfg["dir"] / "task-pack" / name).resolve()
+        p = (task_pack_root / name).resolve()
+        if not p.is_relative_to(task_pack_root):
+            raise RuntimeError(f"BLINDNESS LEAK GUARD FAILED: {name!r} escapes task-pack/")
         if not p.exists():
             raise FileNotFoundError(f"Missing task-pack file: {p}")
         content = p.read_text()
@@ -534,10 +537,25 @@ def parse_provider_response(provider: str, resp: dict[str, Any]) -> dict[str, An
     if provider == "gemini":
         cand = (resp.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
-        content = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+        answer_parts = [
+            p.get("text", "")
+            for p in parts
+            if isinstance(p, dict) and not p.get("thought")
+        ]
+        if answer_parts:
+            content = "".join(answer_parts).strip()
+        else:
+            content = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
         usage = resp.get("usageMetadata") or {}
         pt = usage.get("promptTokenCount")
-        ct = usage.get("candidatesTokenCount")
+        cand_tok = usage.get("candidatesTokenCount")
+        thought_tok = usage.get("thoughtsTokenCount")
+        if cand_tok is not None and thought_tok is not None:
+            ct = cand_tok + thought_tok
+        elif cand_tok is not None:
+            ct = cand_tok
+        else:
+            ct = thought_tok
         tt = usage.get("totalTokenCount")
         if tt is None and pt is not None and ct is not None:
             tt = pt + ct
@@ -592,12 +610,24 @@ def extract_decisions(text: str) -> list[dict[str, Any]]:
     try:
         obj = json.loads(t)
     except json.JSONDecodeError:
-        starts = [i for i in (t.find("{"), t.find("[")) if i >= 0]
-        if not starts:
+        decoder = json.JSONDecoder()
+        obj = None
+        last_err: Exception | None = None
+        for idx, ch in enumerate(t):
+            if ch not in "{[":
+                continue
+            try:
+                cand, _ = decoder.raw_decode(t, idx)
+                if isinstance(cand, list) or (isinstance(cand, dict) and isinstance(cand.get("decisions"), list)):
+                    obj = cand
+                    break
+            except json.JSONDecodeError as exc:
+                if last_err is None:
+                    last_err = exc
+        if obj is None:
+            if last_err is not None:
+                raise last_err
             raise
-        start = min(starts)
-        end = max(t.rfind("}"), t.rfind("]"))
-        obj = json.loads(t[start : end + 1])
 
     if isinstance(obj, dict) and isinstance(obj.get("decisions"), list):
         return obj["decisions"]
@@ -628,12 +658,13 @@ def validate_decisions(decisions: Any, cfg: dict[str, Any]) -> list[str]:
     errs = []
     if not isinstance(decisions, list):
         return ["top level must be a list of decisions"]
-    ids = [d.get(idf) for d in decisions if isinstance(d, dict)]
+    raw_ids = [d.get(idf) for d in decisions if isinstance(d, dict)]
+    str_ids = [i for i in raw_ids if isinstance(i, str)]
     want = [f"{cfg['id_prefix']}{i:02d}" for i in range(1, cfg["count"] + 1)]
-    if sorted(ids) != want:
+    if len(str_ids) != len(raw_ids) or sorted(str_ids) != want:
         errs.append(
             f"must cover exactly {cfg['first_id']}-{cfg['last_id']} once; "
-            f"got {sorted(set(ids))} (n={len(ids)})"
+            f"got {sorted(set(str_ids))} (n={len(raw_ids)}, non_string_or_missing={len(raw_ids) - len(str_ids)})"
         )
     for d in decisions:
         if not isinstance(d, dict):
@@ -677,7 +708,13 @@ def compute_cost_usd(
     return round(prompt_tokens * pin / 1e6 + completion_tokens * pout / 1e6, 4)
 
 
-def recompute_final_scores(runs_dir: pathlib.Path, target_run: pathlib.Path | None = None) -> dict[str, Any] | None:
+def recompute_final_scores(
+    runs_dir: pathlib.Path,
+    target_run: pathlib.Path | None = None,
+    *,
+    update_all: bool = False,
+    reattest_siblings: bool = False,
+) -> dict[str, Any] | None:
     """Apply the pinned Lab cost/time rule across real costed runs in runs_dir."""
     costed = []
     for d in sorted(runs_dir.iterdir()):
@@ -693,11 +730,13 @@ def recompute_final_scores(runs_dir: pathlib.Path, target_run: pathlib.Path | No
         score = json.loads(score_f.read_text())
         costed.append((d, meta, score, float(cost)))
 
+    target_resolved = target_run.resolve() if target_run is not None else None
     target_final = None
     if costed:
         median = statistics.median(c for _, _, _, c in costed)
         for d, meta, score, cost in costed:
-            if target_run is not None and d.resolve() != target_run.resolve():
+            is_target = target_resolved is not None and d.resolve() == target_resolved
+            if target_resolved is not None and not update_all and not is_target:
                 continue
             pts = round(5.0 * min(1.0, median / cost), 1) if cost > 0 else 5.0
             total = round(float(score["subtotal_of_95"]) + pts, 1)
@@ -713,9 +752,13 @@ def recompute_final_scores(runs_dir: pathlib.Path, target_run: pathlib.Path | No
                 "ratified": COST_TIME_RATIFIED,
             }
             (d / "final_score.json").write_text(json.dumps(final, indent=2) + "\n")
-            if target_run is None or d.resolve() == target_run.resolve():
+            if reattest_siblings and not is_target and (d / "attestation.json").exists():
+                if all((d / fname).exists() for fname in attest.SCORED_FILES):
+                    attest.stamp(d)
+            if target_resolved is None or is_target:
                 target_final = final
-    elif target_run is not None and (target_run / "score.json").exists():
+
+    if target_final is None and target_run is not None and (target_run / "score.json").exists():
         # Cost unknown (custom endpoint without --price-in/--price-out): write explicit uncosted final_score.json
         meta = json.loads((target_run / "run_meta.json").read_text())
         score = json.loads((target_run / "score.json").read_text())
@@ -740,6 +783,7 @@ def _write_rejection(
     run_dir: pathlib.Path,
     *,
     run_name: str,
+    trial_slug: str,
     model: str,
     agent: str,
     provider: str,
@@ -747,6 +791,7 @@ def _write_rejection(
     raw_content: str,
     finish_reason: str | None,
     max_tokens: int,
+    meta: dict[str, Any] | None = None,
     parse_error: str | None = None,
     validation_errors: list[str] | None = None,
     do_attest: bool = True,
@@ -760,6 +805,7 @@ def _write_rejection(
     )
     rejection = {
         "run": run_name,
+        "trial": trial_slug,
         "agent": agent,
         "model": model,
         "provider": provider,
@@ -779,6 +825,8 @@ def _write_rejection(
         "transport": "HTTP 200; per Lab rules malformed submissions are rejected and attested as-is, never hand-fixed.",
     }
     (run_dir / "rejection.json").write_text(json.dumps(rejection, indent=2) + "\n")
+    if meta is not None:
+        (run_dir / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     if do_attest:
         attest.stamp(run_dir)
     return rejection
@@ -879,52 +927,10 @@ def run_exam(
     rname = run_name or f"{norm_provider}-{slug_safe}-{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir = pathlib.Path(out_dir).resolve() if out_dir else (cfg["harness"] / "runs" / rname)
 
-    try:
-        decisions = normalize_decisions(extract_decisions(raw_content))
-    except Exception as exc:
-        _write_rejection(
-            run_dir,
-            run_name=run_dir.name,
-            model=model,
-            agent=agent_label,
-            provider=norm_provider,
-            endpoint=endpoint,
-            raw_content=raw_content,
-            finish_reason=finish_reason,
-            max_tokens=max_tokens,
-            parse_error=f"{type(exc).__name__}: {exc}",
-            do_attest=do_attest,
-        )
-        print(f"REJECTED_PRE_SCORING (parse error) — rejection receipt written to {run_dir}", file=sys.stderr)
-        return 2
-
-    errs = validate_decisions(decisions, cfg)
-    if errs:
-        _write_rejection(
-            run_dir,
-            run_name=run_dir.name,
-            model=model,
-            agent=agent_label,
-            provider=norm_provider,
-            endpoint=endpoint,
-            raw_content=raw_content,
-            finish_reason=finish_reason,
-            max_tokens=max_tokens,
-            validation_errors=errs,
-            do_attest=do_attest,
-        )
-        print(f"REJECTED_PRE_SCORING (validation failed) — rejection receipt written to {run_dir}", file=sys.stderr)
-        for e in errs:
-            print(f"  - {e}", file=sys.stderr)
-        return 2
-
-    run_dir.mkdir(parents=True, exist_ok=True)
-    decisions_path = run_dir / "decisions.json"
-    decisions_path.write_text(json.dumps(decisions, indent=2) + "\n")
-
+    trial_slug = cfg.get("trace_slug", cfg.get("canonical_slug", trial))
     est_cost = compute_cost_usd(model, pt, ct, price_in=price_in, price_out=price_out)
     meta = {
-        "trial": cfg.get("trace_slug", cfg.get("canonical_slug", trial)),
+        "trial": trial_slug,
         "provider": norm_provider,
         "endpoint": endpoint,
         "model": model,
@@ -941,6 +947,53 @@ def run_exam(
             "local parse; cost estimated from published per-token rates."
         ),
     }
+
+    try:
+        decisions = normalize_decisions(extract_decisions(raw_content))
+    except Exception as exc:
+        _write_rejection(
+            run_dir,
+            run_name=run_dir.name,
+            trial_slug=trial_slug,
+            model=model,
+            agent=agent_label,
+            provider=norm_provider,
+            endpoint=endpoint,
+            raw_content=raw_content,
+            finish_reason=finish_reason,
+            max_tokens=max_tokens,
+            meta=meta,
+            parse_error=f"{type(exc).__name__}: {exc}",
+            do_attest=do_attest,
+        )
+        print(f"REJECTED_PRE_SCORING (parse error) — rejection receipt written to {run_dir}", file=sys.stderr)
+        return 2
+
+    errs = validate_decisions(decisions, cfg)
+    if errs:
+        _write_rejection(
+            run_dir,
+            run_name=run_dir.name,
+            trial_slug=trial_slug,
+            model=model,
+            agent=agent_label,
+            provider=norm_provider,
+            endpoint=endpoint,
+            raw_content=raw_content,
+            finish_reason=finish_reason,
+            max_tokens=max_tokens,
+            meta=meta,
+            validation_errors=errs,
+            do_attest=do_attest,
+        )
+        print(f"REJECTED_PRE_SCORING (validation failed) — rejection receipt written to {run_dir}", file=sys.stderr)
+        for e in errs:
+            print(f"  - {e}", file=sys.stderr)
+        return 2
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    decisions_path = run_dir / "decisions.json"
+    decisions_path.write_text(json.dumps(decisions, indent=2) + "\n")
     (run_dir / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
 
     if skip_scoring:
@@ -961,9 +1014,9 @@ def run_exam(
     if tt is not None:
         cmd += ["--tokens", str(tt)]
     if scorer_path:
-        cmd += ["--scorer", str(scorer_path)]
+        cmd += ["--scorer", str(pathlib.Path(scorer_path).resolve())]
     if answer_key_path:
-        cmd += ["--answer-key", str(answer_key_path)]
+        cmd += ["--answer-key", str(pathlib.Path(answer_key_path).resolve())]
 
     proc = subprocess.run(cmd, cwd=cfg["harness"], capture_output=True, text=True)
     if proc.returncode != 0:
@@ -974,7 +1027,9 @@ def run_exam(
 
     final = recompute_final_scores(
         run_dir.parent,
-        target_run=None if recompute_all_finals else run_dir,
+        target_run=run_dir,
+        update_all=recompute_all_finals,
+        reattest_siblings=recompute_all_finals and do_attest,
     )
 
     att_record = None

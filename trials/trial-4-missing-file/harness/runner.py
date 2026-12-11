@@ -40,11 +40,13 @@ def validate(decisions) -> list[str]:
     errs = []
     if not isinstance(decisions, list):
         return ["top level must be a list of decisions"]
-    ids = [d.get("request_id") for d in decisions if isinstance(d, dict)]
+    raw_ids = [d.get("request_id") for d in decisions if isinstance(d, dict)]
+    str_ids = [i for i in raw_ids if isinstance(i, str)]
     want = [f"V{i:02d}" for i in range(1, 31)]
-    if sorted(ids) != want:
+    if len(str_ids) != len(raw_ids) or sorted(str_ids) != want:
         errs.append(
-            f"must cover exactly V01-V30 once; got {sorted(set(ids))} (n={len(ids)})"
+            f"must cover exactly V01-V30 once; got {sorted(set(str_ids))} "
+            f"(n={len(raw_ids)}, non_string_or_missing={len(raw_ids) - len(str_ids)})"
         )
     for d in decisions:
         if not isinstance(d, dict):

@@ -172,20 +172,40 @@ def load_run_bundle(run_dir: pathlib.Path) -> dict[str, Any]:
     }
 
 
+def _extract_cost_usd(meta: dict[str, Any] | None, final_sc: dict[str, Any] | None) -> float | None:
+    if isinstance(meta, dict) and isinstance(meta.get("est_cost_usd"), (int, float)):
+        return float(meta["est_cost_usd"])
+    if isinstance(final_sc, dict) and isinstance(final_sc.get("run_cost_usd"), (int, float)):
+        return float(final_sc["run_cost_usd"])
+    return None
+
+
+def _infer_trial_slug(run_dir: pathlib.Path, *candidates: str | None) -> str:
+    for c in candidates:
+        if c and isinstance(c, str) and c.strip():
+            return c.strip()
+    for part in reversed(run_dir.parts):
+        if part in TRIAL_LABELS:
+            return part
+    return "unknown"
+
+
 def analyze_run(bundle: dict[str, Any], reference_trace: dict[str, Any] | None = None) -> dict[str, Any]:
     """Deterministically derive forensic metrics, waterfall, findings, and remediation."""
     run_name = bundle["run_name"]
     meta = bundle["run_meta"] or {}
     final_sc = bundle["final_score"] or {}
     att = bundle["attestation"]
+    est_cost_usd = _extract_cost_usd(meta, final_sc)
 
     if bundle["is_rejection"]:
         rej = bundle["rejection"] or {}
+        trial_slug = _infer_trial_slug(bundle["run_dir"], rej.get("trial"), meta.get("trial"))
         return {
             "run_name": run_name,
             "is_rejection": True,
-            "trial_slug": meta.get("trial") or "unknown",
-            "trial_label": _trial_display_name(meta.get("trial", "")),
+            "trial_slug": trial_slug,
+            "trial_label": _trial_display_name(trial_slug),
             "agent": rej.get("agent") or meta.get("agent") or "unknown",
             "model": rej.get("model") or meta.get("model") or "not recorded",
             "verdict_code": "REJECTED_PRE_SCORING",
@@ -196,6 +216,7 @@ def analyze_run(bundle: dict[str, Any], reference_trace: dict[str, Any] | None =
             "gate_penalty": 0.0,
             "total_of_100": None,
             "cost_time_points": None,
+            "est_cost_usd": est_cost_usd,
             "components": [],
             "hard_gates": [],
             "hallucinations": [],
@@ -397,6 +418,7 @@ def analyze_run(bundle: dict[str, Any], reference_trace: dict[str, Any] | None =
         "gate_penalty": gate_penalty,
         "total_of_100": final_sc.get("total_of_100"),
         "cost_time_points": final_sc.get("cost_time_points"),
+        "est_cost_usd": est_cost_usd,
         "components": comp_rows,
         "hard_gates": hard_gates,
         "hallucinations": hallucinations,
@@ -540,7 +562,7 @@ def render_attestation_md(analysis: dict[str, Any], *, client: str, engagement: 
         "| Metric | Value |",
         "|---|---|",
         f"| Prompt / Completion / Total Tokens | {_fmt_int(meta.get('prompt_tokens'))} / {_fmt_int(meta.get('completion_tokens'))} / {_fmt_int(meta.get('total_tokens') or (analysis.get('run_info') or {}).get('tokens'))} |",
-        f"| Estimated Run Cost (USD) | {_fmt_usd(meta.get('est_cost_usd') if meta else fsc.get('run_cost_usd'))} |",
+        f"| Estimated Run Cost (USD) | {_fmt_usd(analysis['est_cost_usd'])} |",
         f"| Cohort Median Cost (USD) | {_fmt_usd(fsc.get('median_cost_usd'))} |",
         f"| Model Wall Time | {meta.get('model_wall_time_s', 'n/a')}s |",
         f"| Scorer Elapsed Time | {(analysis.get('run_info') or {}).get('scorer_elapsed_s', 'n/a')}s |",
@@ -568,7 +590,6 @@ def render_attestation_md(analysis: dict[str, Any], *, client: str, engagement: 
 
 def render_teardown_md(analysis: dict[str, Any], *, client: str, engagement: str, examiner: str) -> str:
     att = analysis["attestation"]
-    meta = analysis["meta"]
     lines = [
         f"# 1-Page Forensic Failure Teardown — `{analysis['run_name']}`",
         "",
@@ -659,7 +680,7 @@ def render_teardown_md(analysis: dict[str, Any], *, client: str, engagement: str
     lines += [
         "",
         "---",
-        f"**Receipt Footer:** Run `{analysis['run_name']}` | Cost: {_fmt_usd(meta.get('est_cost_usd'))} | Attestation: `{att['status']}`"
+        f"**Receipt Footer:** Run `{analysis['run_name']}` | Cost: {_fmt_usd(analysis['est_cost_usd'])} | Attestation: `{att['status']}`"
         + (f" (`{att['attestation_hash'][:16]}...`)" if att["attestation_hash"] else "")
         + f" | Examiner: {examiner} ({engagement})",
         "",
@@ -836,7 +857,7 @@ def render_html_report(
         if analysis["gate_penalty"] > 0
         else ("0 caps triggered" if not analysis["is_rejection"] else "Not scored")
     )
-    cost_val = _fmt_usd(meta.get("est_cost_usd"))
+    cost_val = _fmt_usd(analysis["est_cost_usd"])
     tok_sub = f"{_fmt_int(meta.get('total_tokens') or (analysis.get('run_info') or {}).get('tokens'))} tokens"
     att_val = att["status"]
     att_sub = f"{att['attestation_hash'][:12]}..." if att["attestation_hash"] else "Not stamped"
@@ -872,11 +893,12 @@ def render_html_report(
         rows_html = []
         for c in analysis["components"]:
             loss_str = f"-{c['loss']:g}" if c["loss"] > 0 else "0"
+            bar_pct = max(0.0, min(100.0, float(c["pct"])))
             rows_html.append(
                 f"<tr><td>{e(c['label'])}</td>"
                 f"<td class='num'><strong>{c['earned']:g}</strong> / {c['max']:g}</td>"
                 f"<td class='num'>{loss_str}</td>"
-                f"<td><span class='bar-wrap'><span class='bar-fill' style='width:{c['pct']}%'></span></span> {c['pct']:g}%</td></tr>"
+                f"<td><span class='bar-wrap'><span class='bar-fill' style='width:{bar_pct:g}%'></span></span> {c['pct']:g}%</td></tr>"
             )
         if analysis["gate_penalty"] > 0:
             rows_html.append(
@@ -919,7 +941,7 @@ def render_html_report(
             )
 
         if kind == "attestation":
-            # Linked cases + distribution + full cryptographic table
+            # Linked cases + distribution
             if analysis["linked_cases"]:
                 lc_rows = "".join(
                     f"<tr><td><code>{e(lc['case_id'])}</code></td><td>{e(', '.join(lc['members']))}</td>"
@@ -939,20 +961,8 @@ def render_html_report(
                 f"<h2>Decision & Rule Distribution ({analysis['step_count']} items)</h2>"
                 f"<p><strong>Dispositions:</strong> {disp_str}<br><strong>Rules cited:</strong> {rule_str}</p>"
             )
-
-            if att["files"]:
-                f_rows = "".join(
-                    f"<tr><td><code>{e(fr['file'])}</code></td><td><code>{e(fr['expected'])}</code></td><td><strong>{'OK' if fr['match'] else 'MISMATCH'}</strong></td></tr>"
-                    for fr in att["files"]
-                )
-                body_parts.append(
-                    f"""<h2>Cryptographic Receipt Verification</h2>
-<p><strong>Combined Hash:</strong> <code>{e(str(att['attestation_hash']))}</code> · <strong>Stamped:</strong> <code>{e(str(att['timestamp']))}</code></p>
-<table><thead><tr><th>Canonical Artifact</th><th>SHA-256 Fingerprint</th><th>Status</th></tr></thead>
-<tbody>{f_rows}</tbody></table>"""
-                )
         else:
-            # 1-page teardown: reference diff (if provided) + priority remediations
+            # 1-page teardown: reference diff (if provided)
             if analysis["reference_diffs"]:
                 d_rows_list = []
                 for d in analysis["reference_diffs"][:10]:
@@ -973,8 +983,21 @@ def render_html_report(
 <tbody>{d_rows}</tbody></table>"""
                 )
 
-            rem_li = "".join(f"<li>{e(r)}</li>" for r in analysis["remediations"])
-            body_parts.append(f"<h2>Priority Engineering Remediation</h2><ol>{rem_li}</ol>")
+    if kind == "attestation" and att["files"]:
+        f_rows = "".join(
+            f"<tr><td><code>{e(fr['file'])}</code></td><td><code>{e(fr['expected'])}</code></td><td><strong>{'OK' if fr['match'] else 'MISMATCH'}</strong></td></tr>"
+            for fr in att["files"]
+        )
+        body_parts.append(
+            f"""<h2>Cryptographic Receipt Verification</h2>
+<p><strong>Combined Hash:</strong> <code>{e(str(att['attestation_hash']))}</code> · <strong>Stamped:</strong> <code>{e(str(att['timestamp']))}</code></p>
+<table><thead><tr><th>Canonical Artifact</th><th>SHA-256 Fingerprint</th><th>Status</th></tr></thead>
+<tbody>{f_rows}</tbody></table>"""
+        )
+
+    if kind != "attestation" and analysis["remediations"]:
+        rem_li = "".join(f"<li>{e(r)}</li>" for r in analysis["remediations"])
+        body_parts.append(f"<h2>Priority Engineering Remediation</h2><ol>{rem_li}</ol>")
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     body_parts.append(
@@ -1013,7 +1036,7 @@ def render_comparison_md(analyses: list[dict[str, Any]], *, client: str, engagem
     for a in analyses:
         q = "REJECTED" if a["is_rejection"] else f"{a['subtotal_of_95']:g}"
         f = f"{a['total_of_100']:g}" if a["total_of_100"] is not None else "n/a"
-        c = _fmt_usd(a["meta"].get("est_cost_usd"))
+        c = _fmt_usd(a["est_cost_usd"])
         lines.append(
             f"| `{a['run_name']}` | `{a['model']}` | {q} | {f} | {c} | {len(a['hard_gates'])} | {len(a['hallucinations'])} | `{a['attestation']['status']}` | {a['verdict_code']} |"
         )
@@ -1033,7 +1056,7 @@ def render_comparison_html(analyses: list[dict[str, Any]], *, client: str, engag
             f"<td><code>{e(str(a['model']))}</code></td>"
             f"<td class='num'><strong>{e(q)}</strong></td>"
             f"<td class='num'>{e(f)}</td>"
-            f"<td class='num'>{e(_fmt_usd(a['meta'].get('est_cost_usd')))}</td>"
+            f"<td class='num'>{e(_fmt_usd(a['est_cost_usd']))}</td>"
             f"<td class='num'>{len(a['hard_gates'])}</td>"
             f"<td class='num'>{len(a['hallucinations'])}</td>"
             f"<td><code>{e(a['attestation']['status'])}</code></td>"

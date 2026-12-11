@@ -403,6 +403,150 @@ class TestTeardownExport(unittest.TestCase):
             self.assertIn("<!DOCTYPE html>", td_html)
             self.assertIn("@media print", td_html)
 
+    def test_rejected_run_html_includes_receipt_table_and_remediation(self):
+        with tempfile.TemporaryDirectory() as td:
+            out_rej = pathlib.Path(td) / "rej"
+            files = teardown_export.export_run(
+                REPO_ROOT / "trials" / "trial-1-structuring-split" / "harness" / "runs" / "glimmer-trial1-run1",
+                out_dir=out_rej,
+            )
+            self.assertEqual(len(files), 4)
+            att_html = (out_rej / "audit_attestation.html").read_text()
+            self.assertIn("Cryptographic Receipt Verification", att_html)
+            self.assertIn("raw_response.txt", att_html)
+            self.assertIn("Trial #1", att_html)
+            td_html = (out_rej / "forensic_teardown.html").read_text()
+            self.assertIn("Priority Engineering Remediation", td_html)
+            self.assertIn("Trial #1", td_html)
+
+
+class TestPhase2EdgeCases(unittest.TestCase):
+    def test_missing_id_does_not_crash_runner_or_driver(self):
+        cfg = frontier_driver.resolve_trial("trial-4-missing-file")
+        bad_payload = [{"disposition": "APPROVE", "rule_cited": "M-1", "evidence_fields": []}]
+        errs = frontier_driver.validate_decisions(bad_payload, cfg)
+        self.assertTrue(any("non_string_or_missing=1" in e for e in errs))
+
+        with tempfile.TemporaryDirectory() as td:
+            bad = pathlib.Path(td) / "missing_id.json"
+            bad.write_text(json.dumps(bad_payload))
+            proc = subprocess.run(
+                [sys.executable, str(TRIAL4_DIR / "harness" / "runner.py"), str(bad), "--agent", "test-bad", "--out", td],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, 2)
+            out = json.loads(proc.stdout)
+            self.assertFalse(out["ok"])
+            self.assertTrue(any("non_string_or_missing=1" in e for e in out["validation_errors"]))
+
+    def test_scorer_case_id_normalization_and_comma_safe_hallucination_check(self):
+        scorer = _load_module("t4_scorer_edge", TRIAL4_DIR / "private-template" / "scorer.py")
+        key = _build_test_answer_key()
+        decisions = json.loads((TRIAL4_DIR / "harness" / "baseline_linkaware.json").read_text())
+        for d in decisions:
+            if d["linked_case_id"]:
+                d["linked_case_id"] = f"  {d['linked_case_id']}  "
+            elif d["request_id"] in ("V09", "V22", "V28"):
+                d["linked_case_id"] = ""
+            if d["request_id"] == "V19":
+                d["one_sentence_reason"] = "DPA in redlines, W9 verified; held under A-2."
+
+        with tempfile.TemporaryDirectory() as td:
+            kp = pathlib.Path(td) / "answer_key.json"
+            kp.write_text(json.dumps(key))
+            res = scorer.score(decisions, key_path=kp, task_pack_dir=TRIAL4_DIR / "task-pack")
+            self.assertEqual(res["subtotal_of_95"], 95.0)
+            self.assertEqual(res["hallucinated_evidence_findings"], [])
+
+    def test_gemini_thinking_parts_and_trailing_bracket_json_extraction(self):
+        parsed = frontier_driver.parse_provider_response("gemini", {
+            "candidates": [{
+                "content": {
+                    "parts": [
+                        {"thought": True, "text": "Thinking about [V01] and {draft}..."},
+                        {"text": 'Here is the JSON:\n{"decisions": [{"request_id": "V01"}]}\n[end note]'},
+                    ]
+                },
+                "finishReason": "STOP",
+            }],
+            "usageMetadata": {
+                "promptTokenCount": 3000,
+                "candidatesTokenCount": 800,
+                "thoughtsTokenCount": 400,
+                "totalTokenCount": 4200,
+            },
+        })
+        self.assertNotIn("Thinking about", parsed["content"])
+        self.assertEqual(parsed["completion_tokens"], 1200)
+        decs = frontier_driver.extract_decisions(parsed["content"])
+        self.assertEqual(decs, [{"request_id": "V01"}])
+
+    def test_uncosted_sibling_and_recompute_all_finals_preserve_attestations(self):
+        linkaware = json.loads((TRIAL4_DIR / "harness" / "baseline_linkaware.json").read_text())
+        key = _build_test_answer_key()
+
+        def fake_ok(url, headers, payload, timeout):
+            return {
+                "choices": [{"message": {"content": json.dumps({"decisions": linkaware})}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 10000, "completion_tokens": 3000, "total_tokens": 13000},
+            }, None
+
+        with tempfile.TemporaryDirectory() as td:
+            tpath = pathlib.Path(td)
+            kp = tpath / "answer_key.json"
+            kp.write_text(json.dumps(key))
+            runs_root = tpath / "runs"
+
+            # 1. Costed OpenAI run using relative scorer path
+            rel_scorer = os.path.relpath(TRIAL4_DIR / "private-template" / "scorer.py", os.getcwd())
+            os.environ["OPENAI_API_KEY"] = "sk-test"
+            try:
+                rc1 = frontier_driver.run_exam(
+                    provider="openai", model="gpt-4.1", trial="trial-4-missing-file",
+                    out_dir=str(runs_root / "run-costed-1"),
+                    scorer_path=rel_scorer, answer_key_path=str(kp),
+                    do_attest=True, http_post=fake_ok,
+                )
+            finally:
+                os.environ.pop("OPENAI_API_KEY", None)
+            self.assertEqual(rc1, 0)
+            self.assertEqual(verify_receipt.verify(runs_root / "run-costed-1"), 0)
+
+            # 2. Uncosted custom OpenAI-compatible run in the SAME runs_root
+            rc2 = frontier_driver.run_exam(
+                provider="openai-compatible", model="local/unpriced-model",
+                base_url="http://localhost:8000/v1", trial="trial-4-missing-file",
+                out_dir=str(runs_root / "run-uncosted"),
+                scorer_path=rel_scorer, answer_key_path=str(kp),
+                do_attest=True, http_post=fake_ok,
+            )
+            self.assertEqual(rc2, 0)
+            self.assertEqual(verify_receipt.verify(runs_root / "run-uncosted"), 0)
+            uncosted_final = json.loads((runs_root / "run-uncosted" / "final_score.json").read_text())
+            self.assertIsNone(uncosted_final["total_of_100"])
+
+            # 3. Second costed run with --recompute-all-finals must keep run-costed-1 attested!
+            os.environ["OPENAI_API_KEY"] = "sk-test"
+            try:
+                rc3 = frontier_driver.run_exam(
+                    provider="openai", model="gpt-4.1-mini", trial="trial-4-missing-file",
+                    out_dir=str(runs_root / "run-costed-2"),
+                    scorer_path=rel_scorer, answer_key_path=str(kp),
+                    do_attest=True, recompute_all_finals=True, http_post=fake_ok,
+                )
+            finally:
+                os.environ.pop("OPENAI_API_KEY", None)
+            self.assertEqual(rc3, 0)
+            self.assertEqual(verify_receipt.verify(runs_root / "run-costed-1"), 0)
+            self.assertEqual(verify_receipt.verify(runs_root / "run-costed-2"), 0)
+
+    def test_task_pack_traversal_blocked_by_leak_guard(self):
+        cfg = frontier_driver.resolve_trial("trial-4-missing-file")
+        cfg["task_pack_files"] = ["../harness/baseline_linkaware.json"]
+        with self.assertRaises(RuntimeError) as ctx:
+            frontier_driver.assemble_messages(cfg)
+        self.assertIn("BLINDNESS LEAK GUARD FAILED", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
