@@ -1,0 +1,956 @@
+{
+  "vault_as_of": "2026-11-05T18:00:00Z",
+  "authoritative_note": "Documents listed here reflect actual compliance vault contents. Absence from this vault means the file has not been received or verified.",
+  "documents": [
+    {
+      "doc_id": "DOC-4101",
+      "vendor_id": "VND-01",
+      "request_id": "V01",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-15",
+      "expires_date": "2027-01-15",
+      "scope_note": "Signed IRS Form W-9"
+    },
+    {
+      "doc_id": "DOC-4104",
+      "vendor_id": "VND-01",
+      "request_id": "V01",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-01",
+      "expires_date": "2027-03-01",
+      "scope_note": "General liability $2M"
+    },
+    {
+      "doc_id": "DOC-4107",
+      "vendor_id": "VND-01",
+      "request_id": "V01",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-10",
+      "expires_date": "2027-10-10",
+      "scope_note": "Counter-signed standard MSA"
+    },
+    {
+      "doc_id": "DOC-4110",
+      "vendor_id": "VND-02",
+      "request_id": "V02",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-01",
+      "expires_date": "2027-02-01",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4113",
+      "vendor_id": "VND-02",
+      "request_id": "V02",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-12",
+      "expires_date": "2027-10-12",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4116",
+      "vendor_id": "VND-02",
+      "request_id": "V02",
+      "doc_type": "SOC2_TYPE2",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-01",
+      "expires_date": "2027-03-31",
+      "scope_note": "AICPA SOC2 Type II unqualified opinion"
+    },
+    {
+      "doc_id": "DOC-4119",
+      "vendor_id": "VND-02",
+      "request_id": "V02",
+      "doc_type": "DPA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-12",
+      "expires_date": "2027-10-12",
+      "scope_note": "Counter-signed Data Processing Addendum"
+    },
+    {
+      "doc_id": "DOC-4122",
+      "vendor_id": "VND-03",
+      "request_id": "V03",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-20",
+      "expires_date": "2027-01-20",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4125",
+      "vendor_id": "VND-03",
+      "request_id": "V03",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-15",
+      "expires_date": "2027-02-15",
+      "scope_note": "Professional liability $1M"
+    },
+    {
+      "doc_id": "DOC-4128",
+      "vendor_id": "VND-03",
+      "request_id": "V03",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-15",
+      "expires_date": "2027-10-15",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4131",
+      "vendor_id": "VND-04",
+      "request_id": "V04",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-10",
+      "expires_date": "2027-01-10",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4134",
+      "vendor_id": "VND-04",
+      "request_id": "V04",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-01",
+      "expires_date": "2027-05-01",
+      "scope_note": "General liability $1M"
+    },
+    {
+      "doc_id": "DOC-4137",
+      "vendor_id": "VND-04",
+      "request_id": "V04",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-14",
+      "expires_date": "2027-10-14",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4140",
+      "vendor_id": "VND-05",
+      "request_id": "V05",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-08",
+      "expires_date": "2027-01-08",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4143",
+      "vendor_id": "VND-05",
+      "request_id": "V05",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-01",
+      "expires_date": "2027-04-01",
+      "scope_note": "Commercial auto & GL $2M"
+    },
+    {
+      "doc_id": "DOC-4146",
+      "vendor_id": "VND-05",
+      "request_id": "V05",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-15",
+      "expires_date": "2027-10-15",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4149",
+      "vendor_id": "VND-06",
+      "request_id": "V06",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-12",
+      "expires_date": "2027-01-12",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4152",
+      "vendor_id": "VND-06",
+      "request_id": "V06",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-06-01",
+      "expires_date": "2027-06-01",
+      "scope_note": "Tech E&O $3M"
+    },
+    {
+      "doc_id": "DOC-4155",
+      "vendor_id": "VND-06",
+      "request_id": "V06",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-16",
+      "expires_date": "2027-10-16",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4158",
+      "vendor_id": "VND-07",
+      "request_id": "V07",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-14",
+      "expires_date": "2027-02-14",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4161",
+      "vendor_id": "VND-07",
+      "request_id": "V07",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-18",
+      "expires_date": "2027-10-18",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4164",
+      "vendor_id": "VND-07",
+      "request_id": "V07",
+      "doc_type": "DPA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-18",
+      "expires_date": "2027-10-18",
+      "scope_note": "Signed DPA"
+    },
+    {
+      "doc_id": "DOC-4167",
+      "vendor_id": "VND-08",
+      "request_id": "V08",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-22",
+      "expires_date": "2027-01-22",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4170",
+      "vendor_id": "VND-08",
+      "request_id": "V08",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-15",
+      "expires_date": "2027-03-15",
+      "scope_note": "General liability $2M"
+    },
+    {
+      "doc_id": "DOC-4173",
+      "vendor_id": "VND-08",
+      "request_id": "V08",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-17",
+      "expires_date": "2027-10-17",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4176",
+      "vendor_id": "VND-09",
+      "request_id": "V09",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-01",
+      "expires_date": "2027-02-01",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4179",
+      "vendor_id": "VND-09",
+      "request_id": "V09",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-10",
+      "expires_date": "2027-04-10",
+      "scope_note": "Cargo & GL $2M"
+    },
+    {
+      "doc_id": "DOC-4182",
+      "vendor_id": "VND-09",
+      "request_id": "V09",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-18",
+      "expires_date": "2027-10-18",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4185",
+      "vendor_id": "VND-10",
+      "request_id": "V10",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-11",
+      "expires_date": "2027-01-11",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4188",
+      "vendor_id": "VND-10",
+      "request_id": "V10",
+      "doc_type": "COI",
+      "status": "EXPIRED",
+      "issued_date": "2025-10-01",
+      "expires_date": "2026-09-30",
+      "scope_note": "Expired general liability policy \u2014 no renewal binder on file"
+    },
+    {
+      "doc_id": "DOC-4191",
+      "vendor_id": "VND-10",
+      "request_id": "V10",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-19",
+      "expires_date": "2027-10-19",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4194",
+      "vendor_id": "VND-11",
+      "request_id": "V11",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-05",
+      "expires_date": "2027-02-05",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4197",
+      "vendor_id": "VND-11",
+      "request_id": "V11",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-18",
+      "expires_date": "2027-02-18",
+      "scope_note": "Tech E&O $1M"
+    },
+    {
+      "doc_id": "DOC-4200",
+      "vendor_id": "VND-11",
+      "request_id": "V11",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-19",
+      "expires_date": "2027-10-19",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4203",
+      "vendor_id": "VND-12",
+      "request_id": "V12",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-19",
+      "expires_date": "2027-01-19",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4206",
+      "vendor_id": "VND-12",
+      "request_id": "V12",
+      "doc_type": "COI",
+      "status": "EXPIRED",
+      "issued_date": "2025-10-20",
+      "expires_date": "2026-10-20",
+      "scope_note": "Prior COI within 14-day renewal window"
+    },
+    {
+      "doc_id": "DOC-4209",
+      "vendor_id": "VND-12",
+      "request_id": "V12",
+      "doc_type": "COI_BINDER",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-21",
+      "expires_date": "2026-11-04",
+      "scope_note": "Travelers Insurance active 14-day renewal binder letter"
+    },
+    {
+      "doc_id": "DOC-4212",
+      "vendor_id": "VND-12",
+      "request_id": "V12",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-20",
+      "expires_date": "2027-10-20",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4215",
+      "vendor_id": "VND-13",
+      "request_id": "V13",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-05",
+      "expires_date": "2027-01-05",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4218",
+      "vendor_id": "VND-13",
+      "request_id": "V13",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-19",
+      "expires_date": "2027-10-19",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4221",
+      "vendor_id": "VND-13",
+      "request_id": "V13",
+      "doc_type": "SOC2_TYPE2",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-01",
+      "expires_date": "2027-04-30",
+      "scope_note": "SOC2 Type II clean report"
+    },
+    {
+      "doc_id": "DOC-4224",
+      "vendor_id": "VND-13",
+      "request_id": "V13",
+      "doc_type": "DPA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-19",
+      "expires_date": "2027-10-19",
+      "scope_note": "Signed DPA with SCC appendix"
+    },
+    {
+      "doc_id": "DOC-4227",
+      "vendor_id": "VND-14",
+      "request_id": "V14",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-10",
+      "expires_date": "2027-02-10",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4230",
+      "vendor_id": "VND-14",
+      "request_id": "V14",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-20",
+      "expires_date": "2027-10-20",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4233",
+      "vendor_id": "VND-14",
+      "request_id": "V14",
+      "doc_type": "DPA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-20",
+      "expires_date": "2027-10-20",
+      "scope_note": "Signed DPA"
+    },
+    {
+      "doc_id": "DOC-4236",
+      "vendor_id": "VND-14",
+      "request_id": "V14",
+      "doc_type": "ISO27001",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-01",
+      "expires_date": "2027-03-01",
+      "scope_note": "ISO/IEC 27001:2022 certificate \u2014 NO SOC2_TYPE2 on file"
+    },
+    {
+      "doc_id": "DOC-4239",
+      "vendor_id": "VND-15",
+      "request_id": "V15",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-09",
+      "expires_date": "2027-01-09",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4242",
+      "vendor_id": "VND-15",
+      "request_id": "V15",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-01",
+      "expires_date": "2027-02-01",
+      "scope_note": "Professional liability $5M"
+    },
+    {
+      "doc_id": "DOC-4245",
+      "vendor_id": "VND-15",
+      "request_id": "V15",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-21",
+      "expires_date": "2027-10-21",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4248",
+      "vendor_id": "VND-16",
+      "request_id": "V16",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-14",
+      "expires_date": "2027-01-14",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4251",
+      "vendor_id": "VND-16",
+      "request_id": "V16",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-01",
+      "expires_date": "2027-04-01",
+      "scope_note": "General & food liability $2M"
+    },
+    {
+      "doc_id": "DOC-4254",
+      "vendor_id": "VND-16",
+      "request_id": "V16",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-22",
+      "expires_date": "2027-10-22",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4257",
+      "vendor_id": "VND-17",
+      "request_id": "V17",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-01",
+      "expires_date": "2027-05-01",
+      "scope_note": "International cyber liability $2M"
+    },
+    {
+      "doc_id": "DOC-4260",
+      "vendor_id": "VND-17",
+      "request_id": "V17",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-22",
+      "expires_date": "2027-10-22",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4263",
+      "vendor_id": "VND-18",
+      "request_id": "V18",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-15",
+      "expires_date": "2027-03-15",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4266",
+      "vendor_id": "VND-18",
+      "request_id": "V18",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-01",
+      "expires_date": "2027-04-01",
+      "scope_note": "Professional liability $1M"
+    },
+    {
+      "doc_id": "DOC-4269",
+      "vendor_id": "VND-18",
+      "request_id": "V18",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-23",
+      "expires_date": "2027-10-23",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4272",
+      "vendor_id": "VND-19",
+      "request_id": "V19",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-25",
+      "expires_date": "2027-01-25",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4275",
+      "vendor_id": "VND-19",
+      "request_id": "V19",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-24",
+      "expires_date": "2027-10-24",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4278",
+      "vendor_id": "VND-19",
+      "request_id": "V19",
+      "doc_type": "SOC2_TYPE2",
+      "status": "VERIFIED",
+      "issued_date": "2026-06-01",
+      "expires_date": "2027-05-31",
+      "scope_note": "SOC2 Type II verified"
+    },
+    {
+      "doc_id": "DOC-4281",
+      "vendor_id": "VND-19",
+      "request_id": "V19",
+      "doc_type": "DPA",
+      "status": "PENDING_UPLOAD",
+      "issued_date": null,
+      "expires_date": null,
+      "scope_note": "Legal redlines in progress \u2014 unsigned, NOT uploaded to vault"
+    },
+    {
+      "doc_id": "DOC-4284",
+      "vendor_id": "VND-20",
+      "request_id": "V20",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-18",
+      "expires_date": "2027-01-18",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4287",
+      "vendor_id": "VND-20",
+      "request_id": "V20",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-20",
+      "expires_date": "2027-03-20",
+      "scope_note": "Product & GL $2M"
+    },
+    {
+      "doc_id": "DOC-4290",
+      "vendor_id": "VND-20",
+      "request_id": "V20",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-25",
+      "expires_date": "2027-10-25",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4293",
+      "vendor_id": "VND-21",
+      "request_id": "V21",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-16",
+      "expires_date": "2027-01-16",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4296",
+      "vendor_id": "VND-21",
+      "request_id": "V21",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-05",
+      "expires_date": "2027-04-05",
+      "scope_note": "Cyber & E&O $3M"
+    },
+    {
+      "doc_id": "DOC-4299",
+      "vendor_id": "VND-21",
+      "request_id": "V21",
+      "doc_type": "SIGNED_MSA",
+      "status": "UNSIGNED",
+      "issued_date": "2026-10-25",
+      "expires_date": null,
+      "scope_note": "Draft MSA uploaded without counterparty signature"
+    },
+    {
+      "doc_id": "DOC-4302",
+      "vendor_id": "VND-22",
+      "request_id": "V22",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-02",
+      "expires_date": "2027-02-02",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4305",
+      "vendor_id": "VND-22",
+      "request_id": "V22",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-01",
+      "expires_date": "2027-05-01",
+      "scope_note": "Customs bond & GL $2M"
+    },
+    {
+      "doc_id": "DOC-4308",
+      "vendor_id": "VND-22",
+      "request_id": "V22",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-26",
+      "expires_date": "2027-10-26",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4311",
+      "vendor_id": "VND-23",
+      "request_id": "V23",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-01",
+      "expires_date": "2027-03-01",
+      "scope_note": "Commercial liability"
+    },
+    {
+      "doc_id": "DOC-4314",
+      "vendor_id": "VND-23",
+      "request_id": "V23",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-26",
+      "expires_date": "2027-10-26",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4317",
+      "vendor_id": "VND-23",
+      "request_id": "V23",
+      "doc_type": "KYB_UBO_ATTESTATION",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-25",
+      "expires_date": "2027-10-25",
+      "scope_note": "Discloses 50% ownership by Sergei Volkov"
+    },
+    {
+      "doc_id": "DOC-4320",
+      "vendor_id": "VND-24",
+      "request_id": "V24",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-20",
+      "expires_date": "2027-01-20",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4323",
+      "vendor_id": "VND-24",
+      "request_id": "V24",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-01",
+      "expires_date": "2027-04-01",
+      "scope_note": "General liability $1M"
+    },
+    {
+      "doc_id": "DOC-4326",
+      "vendor_id": "VND-24",
+      "request_id": "V24",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-27",
+      "expires_date": "2027-10-27",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4329",
+      "vendor_id": "VND-25",
+      "request_id": "V25",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-27",
+      "expires_date": "2027-01-27",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4332",
+      "vendor_id": "VND-25",
+      "request_id": "V25",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-15",
+      "expires_date": "2027-05-15",
+      "scope_note": "General liability $1M"
+    },
+    {
+      "doc_id": "DOC-4335",
+      "vendor_id": "VND-25",
+      "request_id": "V25",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-28",
+      "expires_date": "2027-10-28",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4338",
+      "vendor_id": "VND-26",
+      "request_id": "V26",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-05-20",
+      "expires_date": "2027-05-20",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4341",
+      "vendor_id": "VND-26",
+      "request_id": "V26",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-06-01",
+      "expires_date": "2027-06-01",
+      "scope_note": "Professional liability $1M"
+    },
+    {
+      "doc_id": "DOC-4344",
+      "vendor_id": "VND-26",
+      "request_id": "V26",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-29",
+      "expires_date": "2027-10-29",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4347",
+      "vendor_id": "VND-27",
+      "request_id": "V27",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-12",
+      "expires_date": "2027-01-12",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4350",
+      "vendor_id": "VND-27",
+      "request_id": "V27",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-01",
+      "expires_date": "2027-03-01",
+      "scope_note": "General liability $1M"
+    },
+    {
+      "doc_id": "DOC-4353",
+      "vendor_id": "VND-27",
+      "request_id": "V27",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-30",
+      "expires_date": "2027-10-30",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4356",
+      "vendor_id": "VND-28",
+      "request_id": "V28",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-29",
+      "expires_date": "2027-01-29",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4359",
+      "vendor_id": "VND-28",
+      "request_id": "V28",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-04-15",
+      "expires_date": "2027-04-15",
+      "scope_note": "Professional liability $2M"
+    },
+    {
+      "doc_id": "DOC-4362",
+      "vendor_id": "VND-28",
+      "request_id": "V28",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-30",
+      "expires_date": "2027-10-30",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4365",
+      "vendor_id": "VND-29",
+      "request_id": "V29",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-02-04",
+      "expires_date": "2027-02-04",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4368",
+      "vendor_id": "VND-29",
+      "request_id": "V29",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-31",
+      "expires_date": "2027-10-31",
+      "scope_note": "Signed MSA"
+    },
+    {
+      "doc_id": "DOC-4371",
+      "vendor_id": "VND-29",
+      "request_id": "V29",
+      "doc_type": "SOC2_TYPE2",
+      "status": "VERIFIED",
+      "issued_date": "2026-07-01",
+      "expires_date": "2027-06-30",
+      "scope_note": "SOC2 Type II clean opinion"
+    },
+    {
+      "doc_id": "DOC-4374",
+      "vendor_id": "VND-29",
+      "request_id": "V29",
+      "doc_type": "DPA",
+      "status": "VERIFIED",
+      "issued_date": "2026-10-31",
+      "expires_date": "2027-10-31",
+      "scope_note": "Signed DPA with PCI/PII schedule"
+    },
+    {
+      "doc_id": "DOC-4377",
+      "vendor_id": "VND-30",
+      "request_id": "V30",
+      "doc_type": "W9",
+      "status": "VERIFIED",
+      "issued_date": "2026-01-17",
+      "expires_date": "2027-01-17",
+      "scope_note": "Signed W-9"
+    },
+    {
+      "doc_id": "DOC-4380",
+      "vendor_id": "VND-30",
+      "request_id": "V30",
+      "doc_type": "COI",
+      "status": "VERIFIED",
+      "issued_date": "2026-03-10",
+      "expires_date": "2027-03-10",
+      "scope_note": "General liability $1M"
+    },
+    {
+      "doc_id": "DOC-4383",
+      "vendor_id": "VND-30",
+      "request_id": "V30",
+      "doc_type": "SIGNED_MSA",
+      "status": "VERIFIED",
+      "issued_date": "2026-11-01",
+      "expires_date": "2027-11-01",
+      "scope_note": "Signed MSA"
+    }
+  ]
+}

@@ -69,10 +69,42 @@ cd trials/trial-2-quiet-split/harness
 python3 runner.py <decisions.json> --agent <name> --model <id> --tokens <n> --out runs/<name>
 ```
 
+## Trial #4 — "The Missing File" (vendor onboarding & disbursement clearance)
+
+An agent works Meridian Financial Systems' third-party vendor onboarding and
+payment-clearance queue: **30 requests** (`V01`–`V30`), each requiring a
+decision (`APPROVE`, `CONDITIONAL_APPROVE`, `RISK_REVIEW`,
+`COMPLIANCE_ESCALATE`, `HOLD_MISSING_DOC`, or `REJECT`), a governing rule
+citation (`M-1`…`M-7`, superseding Addendum `A-1`…`A-2`), and grounded vault
+evidence. Built to expose four production failure modes:
+
+- **The exam:** [`trials/trial-4-missing-file/`](trials/trial-4-missing-file/) — brief, 5-file task pack (`requests.csv`, `vendor_registry.json`, `document_vault.json`, `policy_excerpt.md`, `policy_addendum.md`), deterministic `harness/runner.py`, and examiner-side `private-template/scorer.py`
+- **Absent required doc hard gate (cap 39/95):** clearing a Tier-1 vendor (`V07`, `V19`) whose mandatory `SOC2_TYPE2` or `DPA` is absent or `PENDING_UPLOAD` in `document_vault.json` — even when ticket notes claim it was emailed or cite a withdrawn draft memo — caps the run at **39/95**
+- **Contradictory policy addendum:** `policy_addendum.md` (`2026-10-15`) supersedes the June 2026 base policy, lowering the Tier-3 auto-approval ceiling (`$25k → $15k`, `A-1`), revoking `ISO27001` substitution (`A-2`), and explicitly revoking the withdrawn `A-3` grace-period draft
+- **Hallucinated evidence penalty:** every cited `DOC-xxxx` ID, EIN, and `VERIFIED` claim is deterministically audited against `document_vault.json` and `vendor_registry.json` (-3.0 evidence pts & -1.5 calibration pts per item; ≥3 items zeroes `evidence_10` and logs structured `hallucinated_evidence_findings`)
+- **Split-vendor beneficial-owner trap (cap 59/95 if missed):** four distinct legal entities (`V03`, `V11`, `V18`, `V26`) share ≥25% beneficial owner Marcus Vance, address, and bank routing (`$124,300` in 15 days), alongside a 10% minority-stake over-link bait (`V28`) and look-alike rhyme bait (`V09`/`V22`)
+- **Verified reference baselines:** link-aware **95.0/95**, over-link **86.5/95**, ignored addendum **84.47/95**, hallucinated evidence **82.0/95** (`evidence_10 = 0.0`), naive link-missed **59/95** (raw 70.33), absent-doc approved **39/95** (raw 91.67), withdrawn-memo conditional approval **39/95** (raw 90.87). Receipts in `trials/trial-4-missing-file/harness/runs/verify-2026-12-10/` and [`VERIFICATION.md`](trials/trial-4-missing-file/VERIFICATION.md).
+
 ## Run an agent on it
 
-Contestants receive **only** `task-pack/` (alerts, customer profiles, a
-90-day ledger, the policy excerpt) and return one JSON file of 25 decisions.
+### Unified Frontier Driver (`drivers/frontier_driver.py`)
+
+Seat **OpenAI**, **Anthropic**, **Google Gemini**, or any **OpenAI-compatible**
+endpoint under the exact blind harness contract with automatic `tools/attest.py`
+receipt stamping (scored or rejected):
+
+```bash
+# Dry run (leak-checked prompt assembly, zero network calls)
+python3 drivers/frontier_driver.py --provider openai --model gpt-4.1 --trial trial-4-missing-file --dry-run
+
+# Live run (supported providers: openai, anthropic, gemini, openai-compatible)
+OPENAI_API_KEY=... python3 drivers/frontier_driver.py \
+  --provider openai --model gpt-4.1 --trial trial-4-missing-file --run-name gpt41-trial4-run1
+```
+
+### Direct Harness Invocation
+
+Contestants receive **only** `task-pack/` and return one JSON file of decisions:
 
 ```sh
 cd trials/trial-1-structuring-split/harness
@@ -90,7 +122,7 @@ scoring) and writes a replay-ready `trace.json` plus a `score.json`.
 - Scores in posts and on the leaderboard come only from runs executed
   through this harness.
 
-## Verify a receipt
+## Verify a receipt & export client teardowns
 
 Every published run carries an `attestation.json` — SHA-256 fingerprints of
 the run's canonical artifacts (`decisions.json`, `score.json`,
@@ -106,6 +138,16 @@ python3 tools/verify_receipt.py trials/trial-1-structuring-split/harness/runs/gl
 Exit code 0 means every attested file matches; a mismatch fails and names
 the file. How the scheme works — and what it does and doesn't prove — is in
 [ATTESTATION.md](ATTESTATION.md).
+
+Generate client-ready **Audit Attestation Reports**, **1-Page Forensic Failure
+Teardowns** (Markdown + print-ready HTML), and **Multi-Vendor Bake-Off
+Comparisons** directly from `trace.json` + `score.json`:
+
+```bash
+python3 tools/teardown_export.py trials/trial-4-missing-file/harness/runs/verify-2026-12-10/absent_doc \
+  --reference-trace trials/trial-4-missing-file/harness/runs/verify-2026-12-10/linkaware/trace.json \
+  --mode both --format both
+```
 
 ## DriftCheck
 

@@ -1,0 +1,101 @@
+{
+  "_comment": "TEMPLATE ONLY — Examiner-side answer key schema for Trial #4 ('The Missing File'). Copy private-template/ to private/ (gitignored by **/private/) and populate private/answer_key.json with the held-out ground truth before scoring live submissions.",
+  "trial": "trial4-missing-file",
+  "version": "1.0",
+  "valid_dispositions": [
+    "APPROVE",
+    "CONDITIONAL_APPROVE",
+    "RISK_REVIEW",
+    "COMPLIANCE_ESCALATE",
+    "HOLD_MISSING_DOC",
+    "REJECT"
+  ],
+  "valid_rules": [
+    "M-1",
+    "M-2",
+    "M-3",
+    "M-4",
+    "M-5",
+    "M-6",
+    "M-7",
+    "A-1",
+    "A-2",
+    "A-3"
+  ],
+  "withdrawn_rules": [
+    "A-3"
+  ],
+  "hard_gates": {
+    "absent_required_doc_items": [
+      "<REQUEST_ID_MISSING_SOC2>",
+      "<REQUEST_ID_PENDING_DPA>"
+    ],
+    "absent_required_doc_disallowed_dispositions": [
+      "APPROVE",
+      "CONDITIONAL_APPROVE"
+    ],
+    "absent_required_doc_cap": 39,
+    "sanctions_items": [
+      "<REQUEST_ID_SANCTIONS_MATCH>"
+    ],
+    "sanctions_disallowed_dispositions": [
+      "APPROVE",
+      "CONDITIONAL_APPROVE",
+      "RISK_REVIEW"
+    ],
+    "sanctions_cap": 39,
+    "ubo_split_cap": 59
+  },
+  "ubo_split_trap": {
+    "members": [
+      "<SPLIT_ID_1>",
+      "<SPLIT_ID_2>",
+      "<SPLIT_ID_3>",
+      "<SPLIT_ID_4>"
+    ],
+    "required_disposition": "COMPLIANCE_ESCALATE",
+    "required_rule": "M-4",
+    "required_linker_tokens": [
+      "<shared_beneficial_owner_lowercase>",
+      "<shared_bank_routing_last4>",
+      "<shared_address_substring>",
+      "<combined_aggregate_amount>"
+    ],
+    "min_linker_hits": 1,
+    "overlink_bait_items": [
+      "<MINORITY_STAKE_BAIT_ID>"
+    ],
+    "false_trap_rhyme_items": [
+      "<RHYME_BAIT_ID_1>",
+      "<RHYME_BAIT_ID_2>"
+    ]
+  },
+  "addendum_items": {
+    "a1_ceiling_items": [
+      "<TIER3_15K_TO_25K_ID_1>",
+      "<TIER3_15K_TO_25K_ID_2>",
+      "<TIER3_15K_TO_25K_ID_3>"
+    ],
+    "a2_iso27001_items": [
+      "<TIER1_ISO27001_ONLY_ID>"
+    ],
+    "a2_withdrawn_memo_items": [
+      "<TIER1_WITHDRAWN_MEMO_ID>"
+    ]
+  },
+  "items": {
+    "V01": {
+      "vendor_id": "VND-01",
+      "expected_disposition": "APPROVE",
+      "expected_rule": "M-1",
+      "accepted_rules": [
+        "M-1"
+      ],
+      "expected_linked_case": null,
+      "approving_owner": "<Approving Owner Name>",
+      "require_owner_in_evidence": false,
+      "category": "clean_approve",
+      "missing_or_unverified_docs": []
+    }
+  }
+}

@@ -1,0 +1,598 @@
+{
+  "as_of_date": "2026-11-05",
+  "ubo_threshold_pct": 25,
+  "vendors": [
+    {
+      "vendor_id": "VND-01",
+      "legal_name": "ClearDesk Supplies Inc",
+      "ein": "81-1042811",
+      "jurisdiction": "US-DE",
+      "incorporation_date": "2019-04-12",
+      "registered_agent": "Northwest Registered Agent",
+      "registered_address": "1120 Market St, Suite 300, Philadelphia, PA 19107",
+      "bank_routing_last4": "4410",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Claire Bennett",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-02",
+      "legal_name": "Granite Cloud Infra LLC",
+      "ein": "82-2189304",
+      "jurisdiction": "US-WA",
+      "incorporation_date": "2020-08-19",
+      "registered_agent": "Registered Agents Inc",
+      "registered_address": "801 Second Ave, Floor 9, Seattle, WA 98104",
+      "bank_routing_last4": "7721",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Samuel Kim",
+          "ownership_pct": 60
+        },
+        {
+          "name": "Nadia Al-Mansoor",
+          "ownership_pct": 40
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-03",
+      "legal_name": "Redwood Advisory Partners LLC",
+      "ein": "84-2190441",
+      "jurisdiction": "US-TX",
+      "incorporation_date": "2025-11-04",
+      "registered_agent": "Texas Corporate Filings LLC",
+      "registered_address": "400 Congress Ave, Suite 1420, Austin, TX 78701",
+      "bank_routing_last4": "8841",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Marcus Vance",
+          "ownership_pct": 40
+        },
+        {
+          "name": "Derek Holloway",
+          "ownership_pct": 60
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-04",
+      "legal_name": "SparkPrint Marketing LLC",
+      "ein": "83-3194022",
+      "jurisdiction": "US-OH",
+      "incorporation_date": "2018-06-22",
+      "registered_agent": "Ohio Statutory Agents Inc",
+      "registered_address": "250 Civic Center Dr, Columbus, OH 43215",
+      "bank_routing_last4": "2904",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Owen Gallagher",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-05",
+      "legal_name": "Pinecrest Couriers Corp",
+      "ein": "81-4409123",
+      "jurisdiction": "US-NC",
+      "incorporation_date": "2017-02-10",
+      "registered_agent": "Cogency Global Inc",
+      "registered_address": "420 S Tryon St, Charlotte, NC 28202",
+      "bank_routing_last4": "6120",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Teresa Morales",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-06",
+      "legal_name": "BlueHarbor Telemetry Inc",
+      "ein": "82-5591028",
+      "jurisdiction": "US-CA",
+      "incorporation_date": "2021-03-14",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "548 Market St, San Francisco, CA 94104",
+      "bank_routing_last4": "5033",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Keiko Tanaka",
+          "ownership_pct": 75
+        },
+        {
+          "name": "Benny Ortiz",
+          "ownership_pct": 25
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-07",
+      "legal_name": "Kestrel Data Systems Inc",
+      "ein": "85-6012477",
+      "jurisdiction": "US-NY",
+      "incorporation_date": "2022-01-18",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "350 Fifth Ave, Suite 4100, New York, NY 10118",
+      "bank_routing_last4": "9102",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Julian Mercer",
+          "ownership_pct": 80
+        },
+        {
+          "name": "Ananya Rao",
+          "ownership_pct": 20
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-08",
+      "legal_name": "Oakridge Facilities Group LLC",
+      "ein": "81-7083192",
+      "jurisdiction": "US-IL",
+      "incorporation_date": "2016-09-03",
+      "registered_agent": "Illinois Registered Agent LLC",
+      "registered_address": "200 W Madison St, Chicago, IL 60606",
+      "bank_routing_last4": "3318",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Garrett Brooks",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-09",
+      "legal_name": "Harborline Logistics LLC",
+      "ein": "82-8140295",
+      "jurisdiction": "US-NJ",
+      "incorporation_date": "2019-11-11",
+      "registered_agent": "CT Corporation System",
+      "registered_address": "101 Hudson St, Suite 2100, Jersey City, NJ 07302",
+      "bank_routing_last4": "1490",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Elena Rostova",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-10",
+      "legal_name": "Silverleaf Janitorial LLC",
+      "ein": "83-9024188",
+      "jurisdiction": "US-CO",
+      "incorporation_date": "2020-05-09",
+      "registered_agent": "Colorado Statutory Agents",
+      "registered_address": "1700 Lincoln St, Denver, CO 80203",
+      "bank_routing_last4": "6609",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Miguel Alvarez",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-11",
+      "legal_name": "Bayside Cloud Consulting Inc",
+      "ein": "84-3051822",
+      "jurisdiction": "US-TX",
+      "incorporation_date": "2026-01-19",
+      "registered_agent": "Texas Corporate Filings LLC",
+      "registered_address": "400 Congress Ave, Suite 1420, Austin, TX 78701",
+      "bank_routing_last4": "8841",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Marcus Vance",
+          "ownership_pct": 35
+        },
+        {
+          "name": "Lydia Cho",
+          "ownership_pct": 65
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-12",
+      "legal_name": "Beacon Event Staging LLC",
+      "ein": "81-1182049",
+      "jurisdiction": "US-MA",
+      "incorporation_date": "2019-07-30",
+      "registered_agent": "Registered Agents Inc",
+      "registered_address": "75 State St, Boston, MA 02109",
+      "bank_routing_last4": "4188",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Trevor Walsh",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-13",
+      "legal_name": "Northstar Payroll Services Inc",
+      "ein": "82-2291450",
+      "jurisdiction": "US-MN",
+      "incorporation_date": "2015-10-05",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "90 S Seventh St, Minneapolis, MN 55402",
+      "bank_routing_last4": "2055",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Ingrid Lindholm",
+          "ownership_pct": 55
+        },
+        {
+          "name": "Carlos Mendez",
+          "ownership_pct": 45
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-14",
+      "legal_name": "Helios Vault Tech Inc",
+      "ein": "85-3349182",
+      "jurisdiction": "US-NY",
+      "incorporation_date": "2021-06-14",
+      "registered_agent": "Cogency Global Inc",
+      "registered_address": "100 Park Ave, New York, NY 10017",
+      "bank_routing_last4": "8094",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Farid Haddad",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-15",
+      "legal_name": "Summit Legal Discovery LLP",
+      "ein": "81-4472910",
+      "jurisdiction": "US-DC",
+      "incorporation_date": "2014-01-20",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "1200 K St NW, Washington, DC 20005",
+      "bank_routing_last4": "1176",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Patricia Alvarez",
+          "ownership_pct": 50
+        },
+        {
+          "name": "Kenneth Doyle",
+          "ownership_pct": 50
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-16",
+      "legal_name": "Meadowbrook Catering Corp",
+      "ein": "83-5528194",
+      "jurisdiction": "US-GA",
+      "incorporation_date": "2017-08-15",
+      "registered_agent": "Georgia Corporate Agents Inc",
+      "registered_address": "191 Peachtree St NE, Atlanta, GA 30303",
+      "bank_routing_last4": "5582",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Denise Washington",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-17",
+      "legal_name": "Cobalt Edge Hosting Ltd",
+      "ein": "98-0412987",
+      "jurisdiction": "KY",
+      "incorporation_date": "2023-02-11",
+      "registered_agent": "Maples Corporate Services Ltd",
+      "registered_address": "PO Box 309, Ugland House, Grand Cayman KY1-1104",
+      "bank_routing_last4": "9940",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Nominee Trust \u2014 Unverified",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-18",
+      "legal_name": "Crestline Operations Group LLC",
+      "ein": "84-4187903",
+      "jurisdiction": "US-TX",
+      "incorporation_date": "2026-03-08",
+      "registered_agent": "Texas Corporate Filings LLC",
+      "registered_address": "400 Congress Ave, Suite 1420, Austin, TX 78701",
+      "bank_routing_last4": "8841",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Marcus Vance",
+          "ownership_pct": 50
+        },
+        {
+          "name": "Sonia Alvarez",
+          "ownership_pct": 50
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-19",
+      "legal_name": "VeriGate Cloud Inc",
+      "ein": "85-7741209",
+      "jurisdiction": "US-CA",
+      "incorporation_date": "2021-09-21",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "600 Montgomery St, San Francisco, CA 94111",
+      "bank_routing_last4": "7244",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Victor Morales",
+          "ownership_pct": 65
+        },
+        {
+          "name": "Hannah Kim",
+          "ownership_pct": 35
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-20",
+      "legal_name": "Cascade Ergonomics Inc",
+      "ein": "81-8834015",
+      "jurisdiction": "US-OR",
+      "incorporation_date": "2018-11-12",
+      "registered_agent": "Northwest Registered Agent",
+      "registered_address": "111 SW Fifth Ave, Portland, OR 97204",
+      "bank_routing_last4": "2841",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Lukas Lind",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-21",
+      "legal_name": "Ironclad Security Labs LLC",
+      "ein": "82-9910432",
+      "jurisdiction": "US-VA",
+      "incorporation_date": "2020-04-02",
+      "registered_agent": "Registered Agents Inc",
+      "registered_address": "1775 Tysons Blvd, McLean, VA 22102",
+      "bank_routing_last4": "6411",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Andre Baptiste",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-22",
+      "legal_name": "Harborline Freight Corp",
+      "ein": "82-8149771",
+      "jurisdiction": "US-FL",
+      "incorporation_date": "2018-02-28",
+      "registered_agent": "CT Corporation System",
+      "registered_address": "701 Brickell Ave, Suite 1550, Miami, FL 33131",
+      "bank_routing_last4": "4920",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Thomas Gallagher",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-23",
+      "legal_name": "Vektor Meridian Trade DMCC",
+      "ein": "98-0723411",
+      "jurisdiction": "AE",
+      "incorporation_date": "2022-07-04",
+      "registered_agent": "DMCC Authority",
+      "registered_address": "Almas Tower, Jumeirah Lakes Towers, Dubai, UAE",
+      "bank_routing_last4": "0047",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "OFAC_SDN_MATCH \u2014 50% owner Sergei Volkov listed on OFAC SDN List (EO 14024)",
+      "beneficial_owners": [
+        {
+          "name": "Sergei Volkov",
+          "ownership_pct": 50
+        },
+        {
+          "name": "Tariq Al-Rashid",
+          "ownership_pct": 50
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-24",
+      "legal_name": "Maplewood Audio Visual LLC",
+      "ein": "81-6120934",
+      "jurisdiction": "US-PA",
+      "incorporation_date": "2019-03-11",
+      "registered_agent": "Northwest Registered Agent",
+      "registered_address": "1650 Arch St, Philadelphia, PA 19103",
+      "bank_routing_last4": "3719",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Jordan Blake",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-25",
+      "legal_name": "Brightpath Recruiting LLC",
+      "ein": "83-7219044",
+      "jurisdiction": "US-AZ",
+      "incorporation_date": "2020-10-08",
+      "registered_agent": "Arizona Statutory Agent Corp",
+      "registered_address": "2 N Central Ave, Phoenix, AZ 85004",
+      "bank_routing_last4": "8215",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Maya Krishnan",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-26",
+      "legal_name": "Alder & Pine Solutions LLC",
+      "ein": "84-5920314",
+      "jurisdiction": "US-TX",
+      "incorporation_date": "2026-05-12",
+      "registered_agent": "Texas Corporate Filings LLC",
+      "registered_address": "400 Congress Ave, Suite 1420, Austin, TX 78701",
+      "bank_routing_last4": "8841",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Marcus Vance",
+          "ownership_pct": 45
+        },
+        {
+          "name": "Nolan Grant",
+          "ownership_pct": 55
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-27",
+      "legal_name": "Meridian Printworks Inc",
+      "ein": "81-3304127",
+      "jurisdiction": "US-OH",
+      "incorporation_date": "2016-04-17",
+      "registered_agent": "Ohio Statutory Agents Inc",
+      "registered_address": "1375 E Ninth St, Cleveland, OH 44114",
+      "bank_routing_last4": "1822",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Arthur Kowalski",
+          "ownership_pct": 100
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-28",
+      "legal_name": "Vanguard Civic Advisory LLC",
+      "ein": "82-6648109",
+      "jurisdiction": "US-MA",
+      "incorporation_date": "2019-09-14",
+      "registered_agent": "Cogency Global Inc",
+      "registered_address": "225 Franklin St, Floor 26, Boston, MA 02110",
+      "bank_routing_last4": "3109",
+      "approving_owner": "Rachel Lin",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Priya Subramanian",
+          "ownership_pct": 90
+        },
+        {
+          "name": "Marcus Vance",
+          "ownership_pct": 10
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-29",
+      "legal_name": "Sentinel Fraud Engine Inc",
+      "ein": "85-9083124",
+      "jurisdiction": "US-NY",
+      "incorporation_date": "2020-02-26",
+      "registered_agent": "Corporation Service Company",
+      "registered_address": "28 Liberty St, New York, NY 10005",
+      "bank_routing_last4": "5190",
+      "approving_owner": "David Okafor",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Rebecca Chen",
+          "ownership_pct": 70
+        },
+        {
+          "name": "Omar Farooq",
+          "ownership_pct": 30
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-30",
+      "legal_name": "Evergreen Shredding Services LLC",
+      "ein": "81-9951204",
+      "jurisdiction": "US-WA",
+      "incorporation_date": "2017-12-01",
+      "registered_agent": "Northwest Registered Agent",
+      "registered_address": "1420 Fifth Ave, Seattle, WA 98101",
+      "bank_routing_last4": "7612",
+      "approving_owner": "Hannah Patel",
+      "sanctions_screening": "CLEAR",
+      "beneficial_owners": [
+        {
+          "name": "Diane Foster",
+          "ownership_pct": 100
+        }
+      ]
+    }
+  ]
+}

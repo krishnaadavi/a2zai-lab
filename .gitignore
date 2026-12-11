@@ -7,3 +7,4 @@ private/
 __pycache__/
 *.pyc
 node_modules/
+drivers/last_prompt_*.txt
