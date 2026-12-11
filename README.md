@@ -166,6 +166,19 @@ the study report and per-sitting artifacts are in
 `driftcheck/study-2026-10-30/` and verify with the same receipt tool
 above.
 
+Run a multi-sitting DriftCheck study across any provider supported by
+`drivers/frontier_driver.py` (OpenAI, Anthropic, Google Gemini, or
+OpenAI-compatible) under the same pre-declared distribution thresholds,
+pinned cohort median cost, and per-sitting SHA-256 attestation:
+
+```bash
+# Dry run (pre-study leak check & plan, zero network calls)
+python3 tools/driftcheck_runner.py \
+  --provider openai --model gpt-4.1 --trial trial-4-missing-file \
+  --sittings 9 --baseline trials/trial-4-missing-file/harness/baseline_linkaware.json \
+  --out-dir driftcheck/study-gpt41-trial4 --dry-run
+```
+
 ## Results — Trial #1
 
 | Run | Model | Score | Notes |
